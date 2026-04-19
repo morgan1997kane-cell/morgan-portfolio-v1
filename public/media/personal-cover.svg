@@ -1,0 +1,8 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#060606"/>
+  <rect x="96" y="94" width="1008" height="712" rx="12" fill="#111214" stroke="#2a2f33"/>
+  <circle cx="488" cy="414" r="190" fill="#17191c" stroke="#7dd3fc" stroke-opacity=".45"/>
+  <circle cx="624" cy="390" r="116" fill="#08090a" stroke="#f4f4f0" stroke-opacity=".28"/>
+  <path d="M188 670H1010" stroke="#f4f4f0" stroke-opacity=".14"/>
+  <text x="132" y="740" fill="#f4f4f0" font-family="Arial" font-size="22" letter-spacing="8">PERSONAL STUDY</text>
+</svg>

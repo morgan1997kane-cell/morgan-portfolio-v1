@@ -1,0 +1,8 @@
+<svg width="1600" height="700" viewBox="0 0 1600 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="700" fill="#050505"/>
+  <rect x="120" y="118" width="1360" height="464" rx="14" fill="#101113" stroke="#30353a"/>
+  <rect x="260" y="220" width="360" height="250" rx="8" fill="#191c20" stroke="#7dd3fc" stroke-opacity=".46"/>
+  <rect x="692" y="174" width="520" height="300" rx="8" fill="#08090a" stroke="#f4f4f0" stroke-opacity=".2"/>
+  <circle cx="1212" cy="468" r="70" fill="#7dd3fc" fill-opacity=".16"/>
+  <text x="154" y="534" fill="#f4f4f0" font-family="Arial" font-size="24" letter-spacing="10">BRAND FILM / MOTION SYSTEM</text>
+</svg>

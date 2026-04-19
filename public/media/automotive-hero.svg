@@ -1,0 +1,8 @@
+<svg width="1600" height="700" viewBox="0 0 1600 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="700" fill="#050505"/>
+  <rect x="120" y="110" width="1360" height="486" rx="22" fill="#101113" stroke="#30363b"/>
+  <path d="M256 440C438 250 610 212 800 212C1000 212 1178 274 1350 440" stroke="#7dd3fc" stroke-opacity=".62" stroke-width="3"/>
+  <path d="M360 500H1240" stroke="#f4f4f0" stroke-opacity=".16"/>
+  <rect x="640" y="292" width="320" height="104" rx="8" fill="#17191c" stroke="#7dd3fc" stroke-opacity=".35"/>
+  <text x="150" y="546" fill="#f4f4f0" font-family="Arial" font-size="24" letter-spacing="10">COCKPIT / ADAS / SYSTEM VISUAL</text>
+</svg>

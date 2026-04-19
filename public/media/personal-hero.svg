@@ -1,0 +1,8 @@
+<svg width="1600" height="700" viewBox="0 0 1600 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="700" fill="#050505"/>
+  <path d="M0 514C260 434 488 540 728 382C960 230 1172 158 1600 188" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="2"/>
+  <rect x="166" y="138" width="420" height="320" rx="10" fill="#111214" stroke="#33383d"/>
+  <rect x="934" y="232" width="420" height="220" rx="10" fill="#18191c" stroke="#33383d"/>
+  <circle cx="716" cy="330" r="128" fill="#f4f4f0" fill-opacity=".04" stroke="#f4f4f0" stroke-opacity=".24"/>
+  <text x="86" y="612" fill="#f4f4f0" font-family="Arial" font-size="24" letter-spacing="10">MATERIAL / LIGHT / CAMERA</text>
+</svg>

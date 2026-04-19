@@ -1,0 +1,16 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1000" fill="#050505"/>
+  <rect x="110" y="100" width="1380" height="800" rx="16" fill="#101113" stroke="#2a2d30"/>
+  <path d="M180 700C388 610 515 662 704 534C869 422 1000 268 1424 260" stroke="#7dd3fc" stroke-width="2" stroke-opacity=".6"/>
+  <path d="M250 784C480 672 618 704 816 572C982 462 1128 322 1370 330" stroke="#f4f4f0" stroke-width="1" stroke-opacity=".42"/>
+  <circle cx="1080" cy="440" r="214" fill="url(#a)" fill-opacity=".48"/>
+  <rect x="314" y="288" width="364" height="208" rx="8" fill="#181a1d" stroke="#353a40"/>
+  <rect x="896" y="584" width="422" height="160" rx="8" fill="#0b0c0d" stroke="#353a40"/>
+  <text x="142" y="848" fill="#f4f4f0" font-family="Arial" font-size="24" letter-spacing="10">VISUAL REEL / PLACEHOLDER</text>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1080 440) rotate(90) scale(214)">
+      <stop stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

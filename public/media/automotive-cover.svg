@@ -1,0 +1,8 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="900" fill="#050505"/>
+  <rect x="128" y="150" width="944" height="540" rx="20" fill="#101113" stroke="#30363b"/>
+  <path d="M232 514C360 370 484 310 610 310C738 310 884 378 970 514" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M310 560H890" stroke="#f4f4f0" stroke-opacity=".18"/>
+  <rect x="438" y="378" width="324" height="92" rx="8" fill="#17191c" stroke="#7dd3fc" stroke-opacity=".32"/>
+  <text x="164" y="746" fill="#f4f4f0" font-family="Arial" font-size="22" letter-spacing="8">AUTOMOTIVE HMI</text>
+</svg>
