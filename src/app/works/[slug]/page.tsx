@@ -18,17 +18,22 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
+  const heroImage = category.heroImage || category.coverImage;
+
   return (
     <main className="pt-16">
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-        <p className="mb-6 text-xs uppercase tracking-[0.28em] text-steel">{category.titleCn}</p>
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24 lg:py-28">
+        <p className="mb-6 text-xs uppercase tracking-[0.28em] text-steel">{category.subtitle}</p>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:items-end">
           <div>
-            <h1 className="text-5xl font-semibold leading-tight text-mist md:text-7xl">{category.title}</h1>
+            <h1 className="text-4xl font-semibold leading-tight text-mist sm:text-5xl md:text-6xl lg:text-7xl">{category.title}</h1>
             <p className="mt-8 max-w-2xl text-base leading-8 text-steel">{category.description}</p>
+            {category.statusNote ? (
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-steel/90">{category.statusNote}</p>
+            ) : null}
           </div>
           <div className="grid grid-cols-2 gap-3">
-            {category.focus.map((item) => (
+            {category.tags.map((item) => (
               <span
                 className="rounded-lg border hairline px-4 py-4 text-xs uppercase tracking-[0.18em] text-steel"
                 key={item}
@@ -40,23 +45,23 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
-        <MediaFrame alt={`${category.title} main visual`} ratio="aspect-[21/9]" src={category.hero} />
+      <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8 md:pb-24 lg:pb-28">
+        <MediaFrame alt={`${category.title} main visual`} ratio="aspect-[21/9]" src={heroImage} />
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24 lg:py-28">
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.28em] text-steel">Result First</p>
-            <h2 className="max-w-3xl text-4xl font-semibold leading-tight text-mist md:text-6xl">
-              Covers, clips and process traces.
+            <p className="mb-4 text-xs uppercase tracking-[0.28em] text-steel">Collection Items</p>
+            <h2 className="max-w-3xl text-3xl font-semibold leading-tight text-mist md:text-5xl lg:text-6xl">
+              Selected projects and visual studies.
             </h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-steel">
-            卡片结构支持封面图、视频缩略、标题、描述和标签。后续增加真实素材时，只需要替换数据和媒体文件。
+            A compact collection of finished pieces, visual studies and selected media that describe the direction, craft and production context of the work.
           </p>
         </div>
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
           {category.works.map((work) => (
             <WorkCard key={work.title} work={work} />
           ))}

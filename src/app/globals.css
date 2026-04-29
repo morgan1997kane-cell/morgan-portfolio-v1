@@ -14,16 +14,53 @@
 
 html {
   scroll-behavior: smooth;
+  background:
+    radial-gradient(circle at 12% 4%, rgba(128, 145, 170, 0.2), transparent 38rem),
+    radial-gradient(circle at 88% 18%, rgba(45, 77, 108, 0.24), transparent 42rem),
+    linear-gradient(180deg, #060708 0%, #0b0d11 48%, #050505 100%);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 50% -20%, rgba(125, 211, 252, 0.08), transparent 32rem),
-    linear-gradient(180deg, #050505 0%, #090909 48%, #050505 100%);
+    radial-gradient(circle at 13% 7%, rgba(157, 172, 195, 0.16), transparent 35rem),
+    radial-gradient(circle at 86% 16%, rgba(58, 93, 126, 0.2), transparent 42rem),
+    radial-gradient(circle at 52% 112%, rgba(255, 255, 255, 0.07), transparent 46rem),
+    linear-gradient(180deg, #050505 0%, #080a0d 30%, #0b0d10 60%, #050505 100%);
   color: #f4f4f0;
   font-family: var(--font-sans);
+  position: relative;
+  isolation: isolate;
+}
+
+body::before,
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at center, transparent 34%, rgba(0, 0, 0, 0.44) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.024), transparent 22%, transparent 76%, rgba(0, 0, 0, 0.28));
+}
+
+body::after {
+  opacity: 0.085;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.75) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.75) 1px, transparent 1px);
+  background-size: 3px 3px, 3px 3px;
+  mix-blend-mode: soft-light;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -39,25 +76,206 @@ a {
   position: relative;
   overflow: hidden;
   background: #111113;
+  isolation: isolate;
+  border-radius: 8px;
 }
 
 .media-sheen::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.11) 44%, transparent 64%),
-    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.36));
-  transform: translateX(-80%);
+  left: -46%;
+  top: -30%;
+  width: 34%;
+  height: 160%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  filter: blur(10px);
+  transform: translateX(0) rotate(16deg);
   opacity: 0;
-  transition: transform 900ms ease, opacity 500ms ease;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 760ms ease, opacity 260ms ease;
 }
 
-.media-sheen:hover::after {
-  transform: translateX(80%);
-  opacity: 1;
+.media-sheen:hover::after,
+.home-surface-card:hover .media-sheen::after {
+  transform: translateX(470%) rotate(16deg);
+  opacity: 0.68;
+}
+
+.media-sheen > img,
+.media-sheen > video {
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 .hairline {
   border-color: rgba(244, 244, 240, 0.13);
+}
+
+.interactive-button {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    opacity 220ms ease;
+}
+
+.interactive-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.interactive-link {
+  transition:
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.interactive-link:hover {
+  color: #f4f4f0;
+}
+
+.home-surface-card {
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 244, 240, 0.08);
+  background: linear-gradient(180deg, rgba(244, 244, 240, 0.035), rgba(244, 244, 240, 0.012));
+  overflow: hidden;
+  isolation: isolate;
+  padding: 14px;
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease,
+    filter 260ms ease;
+}
+
+.home-surface-card::before {
+  content: "";
+  position: absolute;
+  left: -42%;
+  top: -34%;
+  width: 30%;
+  height: 168%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+  filter: blur(12px);
+  transform: translateX(0) rotate(15deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+  transition:
+    transform 680ms ease,
+    opacity 260ms ease;
+}
+
+.home-surface-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-surface-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 244, 240, 0.28);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.035);
+}
+
+.home-surface-card:hover::before {
+  transform: translateX(520%) rotate(15deg);
+  opacity: 0.82;
+}
+
+.home-surface-card:focus-visible {
+  outline: 1px solid rgba(244, 244, 240, 0.38);
+  outline-offset: 4px;
+}
+
+.hero-media-frame {
+  cursor: default;
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(244, 244, 240, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hero-media-frame::after {
+  display: none;
+}
+
+.hero-media-frame video {
+  pointer-events: none;
+}
+
+.hero-stage {
+  position: relative;
+}
+
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 2rem 0 auto;
+  height: 72%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 72% 38%, rgba(125, 211, 252, 0.06), transparent 30rem),
+    radial-gradient(circle at 28% 18%, rgba(244, 244, 240, 0.045), transparent 28rem);
+  z-index: -1;
+}
+
+.home-selected-card {
+  padding: 12px;
+  background:
+    linear-gradient(180deg, rgba(244, 244, 240, 0.048), rgba(244, 244, 240, 0.014)),
+    rgba(10, 11, 13, 0.78);
+}
+
+.home-selected-card .media-sheen {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.home-selected-card h3 {
+  letter-spacing: 0;
+}
+
+.home-selected-card p {
+  max-width: 34rem;
+}
+
+.home-direction-card {
+  padding: 18px;
+  background:
+    linear-gradient(120deg, rgba(244, 244, 240, 0.042), rgba(244, 244, 240, 0.012)),
+    rgba(8, 9, 11, 0.7);
+}
+
+.home-direction-card--primary {
+  background:
+    linear-gradient(120deg, rgba(244, 244, 240, 0.065), rgba(125, 211, 252, 0.028) 42%, rgba(244, 244, 240, 0.014)),
+    rgba(9, 11, 14, 0.78);
+  border-color: rgba(244, 244, 240, 0.14);
+}
+
+.home-direction-card--primary .media-sheen {
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.home-direction-card span.rounded-full {
+  background: rgba(244, 244, 240, 0.055);
+}
+
+@media (max-width: 767px) {
+  .home-surface-card,
+  .home-selected-card,
+  .home-direction-card {
+    padding: 10px;
+  }
 }
