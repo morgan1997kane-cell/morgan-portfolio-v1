@@ -39,6 +39,13 @@ Asset Organizer is maintained as a separate project:
 - Vercel project name: morgan-portfolio-v1
 - Vercel production URL check: HTTP 200 OK on 2026-05-02
 
+## Version Tracking Rule
+
+- Current public baseline: v0.1.0
+- Version source: src/lib/site-version.ts
+- Every visible layout/content/style update must update SITE_VERSION before build/commit/deploy.
+- The version label is used to confirm which deployed visual state the user is reviewing.
+
 ## Required Completion Workflow
 
 After any change in this project, the assistant must run the required checks and return a clear status report before ending the conversation.
