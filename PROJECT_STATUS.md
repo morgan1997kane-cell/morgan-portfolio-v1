@@ -1,11 +1,11 @@
 # Morgan Portfolio V1 Project Status
 
-Last updated: 2026-05-08
+Last updated: 2026-05-10
 
 ## Project Identity
 
 - Project name: morgan-portfolio-v1
-- Project type: formal portfolio main site / public portfolio website
+- Project type: 正式个人作品集主站 / Public Portfolio Website
 - Deployment platform: Vercel
 - Production URL: https://morgan-portfolio-v1.vercel.app
 - GitHub repository: https://github.com/morgan1997kane-cell/morgan-portfolio-v1.git
@@ -28,7 +28,7 @@ This project is the official Morgan Portfolio website. It is responsible for:
 - Contact page
 - Vercel deployment
 
-This project does not include Asset Organizer features. Do not add asset management, drag-and-drop layout editing, JSON editing, material management, file organizing, or Asset Organizer tooling here.
+This project does not include Asset Organizer features. Do not add Asset Organizer, 素材管理, 拖拽编排, JSON 编辑器, asset management, drag-and-drop layout editing, JSON editing, material management, file organizing, or Asset Organizer tooling here.
 
 Asset Organizer is maintained as a separate project:
 
