@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { SITE_VERSION } from "@/lib/site-version";
 
 export function Footer() {
   return (
@@ -9,16 +10,19 @@ export function Footer() {
           <p className="mb-3 text-mist">{site.role}</p>
           <p className="max-w-xl leading-7">{site.identity}</p>
         </div>
-        <div className="flex flex-wrap gap-4">
-          <Link className="hover:text-mist" href="/works">
-            Works
-          </Link>
-          <Link className="hover:text-mist" href="/lab">
-            Lab
-          </Link>
-          <Link className="hover:text-mist" href="/contact">
-            Contact
-          </Link>
+        <div className="flex flex-col items-start gap-4 md:items-end">
+          <div className="flex flex-wrap gap-4">
+            <Link className="hover:text-mist" href="/works">
+              Works
+            </Link>
+            <Link className="hover:text-mist" href="/lab">
+              Lab
+            </Link>
+            <Link className="hover:text-mist" href="/contact">
+              Contact
+            </Link>
+          </div>
+          <p className="text-xs text-steel/60">{SITE_VERSION.label}</p>
         </div>
       </div>
     </footer>
