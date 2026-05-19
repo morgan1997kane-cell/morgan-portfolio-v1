@@ -422,6 +422,166 @@ a {
   transform: translateY(0);
 }
 
+.interview-works-section {
+  position: relative;
+}
+
+.interview-works-section::before {
+  content: "";
+  position: absolute;
+  inset: 4rem 1rem auto;
+  height: 38rem;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 26%, rgba(244, 244, 240, 0.055), transparent 24rem),
+    radial-gradient(circle at 82% 22%, rgba(125, 211, 252, 0.08), transparent 28rem);
+  z-index: -1;
+}
+
+.interview-work-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(244, 244, 240, 0.1);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(244, 244, 240, 0.045), rgba(244, 244, 240, 0.014)),
+    rgba(7, 8, 10, 0.82);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+
+.interview-work-card:hover,
+.interview-work-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(244, 244, 240, 0.26);
+  box-shadow:
+    0 34px 84px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.interview-work-card:focus-visible {
+  outline: 1px solid rgba(244, 244, 240, 0.38);
+  outline-offset: 5px;
+}
+
+.interview-work-visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-height: 16rem;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(244, 244, 240, 0.07), rgba(125, 211, 252, 0.045)),
+    #090a0c;
+  isolation: isolate;
+}
+
+.interview-work-visual::before,
+.interview-work-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.interview-work-visual::before {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.48)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.36), transparent 44%, rgba(0, 0, 0, 0.18));
+}
+
+.interview-work-visual::after {
+  margin: 14px;
+  border: 1px solid rgba(244, 244, 240, 0.11);
+  border-radius: 6px;
+  background:
+    linear-gradient(rgba(244, 244, 240, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 244, 240, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.16;
+  mask-image: linear-gradient(180deg, black, transparent 78%);
+}
+
+.interview-work-visual img {
+  height: 100%;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.01);
+  filter: saturate(0.88) contrast(1.04) brightness(0.84);
+  transition:
+    transform 420ms ease,
+    filter 260ms ease;
+}
+
+.interview-work-card:hover .interview-work-visual img,
+.interview-work-card:focus-visible .interview-work-visual img {
+  transform: scale(1.055);
+  filter: saturate(1) contrast(1.08) brightness(0.98);
+}
+
+.interview-work-number {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  z-index: 3;
+  color: rgba(244, 244, 240, 0.72);
+  font-size: 12px;
+  letter-spacing: 0.26em;
+}
+
+.interview-work-hud {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 3;
+  display: grid;
+  gap: 5px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.interview-work-hud p {
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(244, 244, 240, 0.12);
+  border-radius: 999px;
+  background: rgba(5, 6, 7, 0.54);
+  padding: 6px 9px;
+  color: rgba(244, 244, 240, 0.78);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+}
+
+.interview-work-card:hover .interview-work-hud,
+.interview-work-card:focus-visible .interview-work-hud {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.interview-work-body {
+  display: grid;
+  align-content: start;
+  min-height: 18rem;
+  padding: 18px;
+}
+
 .home-selected-card {
   padding: 12px;
   background:
@@ -498,6 +658,30 @@ a {
     margin: 0 14px 14px;
     opacity: 1;
     transform: none;
+  }
+
+  .interview-work-card:hover,
+  .interview-work-card:focus-visible {
+    transform: none;
+  }
+
+  .interview-work-hud {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 12px 12px 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  .interview-work-hud p {
+    width: 100%;
+  }
+
+  .interview-work-body {
+    min-height: auto;
+    padding: 16px;
   }
 
   .home-surface-card,

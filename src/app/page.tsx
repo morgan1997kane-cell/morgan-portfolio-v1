@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FeaturedWorksSection } from "@/components/home/featured-works-section";
 import { CategoryCard } from "@/components/CategoryCard";
 import { CTA } from "@/components/CTA";
 import { MediaFrame } from "@/components/MediaFrame";
@@ -114,6 +115,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FeaturedWorksSection />
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24 lg:py-28">
         <SectionHeader
