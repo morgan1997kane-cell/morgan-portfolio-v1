@@ -18,16 +18,16 @@ const sprintSignals = [
 export default function Home() {
   return (
     <main className="pt-16">
-      <section className="interview-hero mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl gap-8 px-5 py-8 md:px-8 lg:grid-cols-[0.76fr_1.24fr] lg:items-stretch lg:py-10 xl:gap-10">
-        <div className="interview-hero-copy flex flex-col justify-between gap-8 border hairline bg-ink/35 p-5 sm:p-7 lg:min-h-[calc(100vh-9rem)]">
+      <section className="interview-hero mx-auto grid min-h-[calc(100vh-4rem)] max-w-[1700px] gap-5 px-4 py-5 md:px-6 lg:grid-cols-[0.58fr_1.42fr] lg:items-stretch lg:px-8 lg:py-7">
+        <div className="interview-hero-copy flex flex-col justify-between gap-8 p-5 sm:p-7 lg:min-h-[calc(100vh-7.5rem)]">
           <div>
             <div className="mb-8 flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-steel/80">
               <span>Morgan Kane / Chen Linfeng</span>
               <span className="h-px w-10 bg-mist/20" />
-              <span>Interview Sprint v0.2.0</span>
+              <span>Avant Direction v0.2.2</span>
             </div>
             <p className="mb-5 text-xs uppercase tracking-[0.32em] text-sky-200/70">Interactive Visual Portfolio</p>
-            <h1 className="max-w-4xl text-[2.85rem] font-semibold leading-[0.96] text-mist sm:text-6xl md:text-7xl lg:text-[5.2rem] xl:text-[6.2rem]">
+            <h1 className="max-w-5xl text-[3.25rem] font-semibold leading-[0.9] text-mist sm:text-7xl md:text-8xl lg:text-[6.4rem] xl:text-[8.2rem]">
               AI-assisted 3D Motion & Automotive Visual Direction
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-mist/76 sm:text-lg">
@@ -84,7 +84,7 @@ export default function Home() {
           <div className="featured-visual-caption">
             <div>
               <p className="text-[10px] uppercase tracking-[0.26em] text-steel/70">PANEL 001 / Automotive CG Direction</p>
-              <h2 className="mt-2 text-2xl font-semibold leading-tight text-mist sm:text-4xl">Cinematic interface motion for premium product storytelling.</h2>
+              <h2 className="mt-2 max-w-4xl text-3xl font-semibold leading-[0.95] text-mist sm:text-5xl lg:text-7xl">Cinematic interface motion for premium product storytelling.</h2>
             </div>
             <div className="featured-visual-meta">
               <span>2026</span>

@@ -3,11 +3,12 @@ import type { HomeFeaturedWork } from "@/lib/home-featured-works";
 
 type FeaturedWorkCardProps = {
   work: HomeFeaturedWork;
+  emphasis?: boolean;
 };
 
-export function FeaturedWorkCard({ work }: FeaturedWorkCardProps) {
+export function FeaturedWorkCard({ emphasis = false, work }: FeaturedWorkCardProps) {
   return (
-    <Link className="interview-work-card" href={work.href}>
+    <Link className={`interview-work-card ${emphasis ? "interview-work-card--lead" : ""}`} href={work.href}>
       <div className="interview-work-visual">
         <img alt={work.imageAlt} src={work.image} />
         <div className="interview-work-number">{work.number}</div>
@@ -18,7 +19,7 @@ export function FeaturedWorkCard({ work }: FeaturedWorkCardProps) {
         </div>
       </div>
       <div className="interview-work-body">
-        <div className="flex items-start justify-between gap-4">
+        <div className="interview-work-title-row">
           <div>
             <p className="text-[10px] uppercase tracking-[0.24em] text-steel/70">{work.status}</p>
             <h3 className="mt-2 text-2xl font-semibold leading-tight text-mist">{work.title}</h3>
