@@ -5,8 +5,8 @@ export function ProjectIndexSection() {
   return (
     <section className="project-index" aria-label="Project index">
       <div className="project-index__title">
-        <p>Work Directory</p>
-        <h2>Four directions for fast interview reading.</h2>
+        <p>Project Index / Work Directory</p>
+        <h2>作品索引</h2>
       </div>
       <div className="project-index__list">
         {HOME_FEATURED_WORKS.map((work) => (

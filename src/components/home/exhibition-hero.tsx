@@ -14,19 +14,20 @@ export function ExhibitionHero() {
 
       <div className="exhibition-hero__identity">
         <p>Morgan Kane / Chen Linfeng</p>
-        <p>AI + CG Motion Director personal site</p>
+        <p>AI + CG Motion Director / Personal Site</p>
       </div>
 
       <div className="exhibition-hero__title">
-        <p className="exhibition-hero__eyebrow">Interactive Visual Portfolio</p>
-        <h1>AI-assisted 3D Motion & Automotive Visual Direction</h1>
+        <p className="exhibition-hero__eyebrow">AI-assisted 3D Motion & Automotive Visual Direction</p>
+        <h1>面向汽车 HMI、三维动效与 AI 辅助影像的视觉导演实践</h1>
       </div>
 
       <div className="exhibition-hero__statement">
-        <p>Cinematic CG visuals, automotive HMI concepts, and AI-assisted design systems for high-end product storytelling.</p>
+        <p>专注于三维动效、汽车 HMI、产品影像与 AI 辅助创作流程，将视觉研究转化为可展示、可叙事、可执行的作品系统。</p>
+        <small>Cinematic CG visuals / Automotive HMI / AI + CG workflow</small>
         <div className="exhibition-hero__actions">
-          <Link href="/works">View Works</Link>
-          <Link href="/contact">Start a Conversation</Link>
+          <Link href="/works">查看作品</Link>
+          <Link href="/contact">联系 / Start a Conversation</Link>
         </div>
       </div>
 
@@ -41,7 +42,7 @@ export function ExhibitionHero() {
         </div>
         <div>
           <span>MODE</span>
-          <strong>Hold visual surface to inspect</strong>
+          <strong>轻触或悬停查看视觉信息 / Inspect</strong>
         </div>
       </div>
 

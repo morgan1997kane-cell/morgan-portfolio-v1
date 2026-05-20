@@ -1276,3 +1276,130 @@ a {
     align-items: start;
   }
 }
+
+/* v0.3.1 Chinese editorial refinement: calmer type scale and restrained interactions. */
+.exhibition-hero__title {
+  max-width: min(68rem, 82vw);
+}
+
+.exhibition-hero__title h1 {
+  max-width: 15ch;
+  font-size: clamp(3.6rem, 7.2vw, 8.6rem);
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-transform: none;
+}
+
+.exhibition-hero__statement small {
+  display: block;
+  margin-top: 0.9rem;
+  color: rgba(186, 230, 253, 0.68);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.exhibition-hero:active .exhibition-hero__media img {
+  filter: brightness(0.5) saturate(0.78) contrast(1);
+  transform: scale(1.01);
+}
+
+.visual-reel__header h2 {
+  max-width: 8ch;
+  font-size: clamp(3rem, 6.2vw, 7rem);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-transform: none;
+}
+
+.visual-reel__lead-info h3 {
+  max-width: 9ch;
+  font-size: clamp(2.7rem, 5vw, 5.8rem);
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-transform: none;
+}
+
+.visual-reel__item h3,
+.project-index__row strong,
+.project-index__title h2,
+.home-contact-strip p {
+  text-transform: none;
+}
+
+.visual-reel__lead:hover img,
+.visual-reel__item:hover img {
+  filter: brightness(0.9) saturate(0.96) contrast(1.06);
+  transform: scale(1.012);
+}
+
+.project-index__row {
+  grid-template-columns: 4rem minmax(0, 1fr) minmax(10rem, 0.55fr) 8rem 9rem;
+}
+
+.project-index__row img {
+  position: relative;
+  right: auto;
+  top: auto;
+  width: 8.5rem;
+  height: 5.2rem;
+  opacity: 0.58;
+  transform: none;
+  filter: brightness(0.72) saturate(0.82);
+}
+
+.project-index__row:hover img {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  filter: brightness(0.86) saturate(0.9);
+}
+
+.project-index__row:hover {
+  color: rgba(244, 244, 240, 0.9);
+}
+
+.home-contact-strip {
+  grid-template-columns: minmax(0, 0.7fr) minmax(16rem, 0.42fr) auto;
+}
+
+.home-contact-strip p {
+  max-width: 9ch;
+  font-size: clamp(3rem, 5.8vw, 6.8rem);
+  line-height: 0.92;
+}
+
+.home-contact-strip span {
+  max-width: 24rem;
+  color: rgba(244, 244, 240, 0.68);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+@media (max-width: 1023px) {
+  .exhibition-hero__title h1 {
+    max-width: 12ch;
+    font-size: clamp(2.8rem, 12vw, 5.6rem);
+  }
+
+  .visual-reel__header h2,
+  .visual-reel__lead-info h3,
+  .project-index__title h2,
+  .home-contact-strip p {
+    font-size: clamp(2.4rem, 10vw, 4.8rem);
+  }
+
+  .project-index__row {
+    grid-template-columns: 3rem minmax(0, 1fr) 6rem;
+  }
+
+  .project-index__row img {
+    display: block;
+    width: 6rem;
+    height: 3.8rem;
+  }
+
+  .home-contact-strip {
+    grid-template-columns: 1fr;
+  }
+}

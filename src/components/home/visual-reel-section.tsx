@@ -8,7 +8,7 @@ export function VisualReelSection() {
     <section className="visual-reel" aria-label="Selected visual works reel">
       <div className="visual-reel__header">
         <p>Selected Visual Works / Reel Index</p>
-        <h2>Cinematic studies for motion, automotive interfaces and AI-assisted CG direction.</h2>
+        <h2>精选视觉项目</h2>
       </div>
 
       <div className="visual-reel__stage">
