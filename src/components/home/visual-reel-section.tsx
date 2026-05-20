@@ -33,7 +33,7 @@ export function VisualReelSection() {
               <div>
                 <span>{work.number}</span>
                 <h3>{work.title}</h3>
-                <p>{work.status} / {work.tools.slice(0, 2).join(" · ")}</p>
+                <p>{work.status} / {work.tools.slice(0, 2).join(" / ")}</p>
               </div>
             </Link>
           ))}

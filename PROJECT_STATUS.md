@@ -41,7 +41,7 @@ Asset Organizer is maintained as a separate project:
 
 ## Version Tracking Rule
 
-- Current public baseline: v0.3.1
+- Current public baseline: v0.3.2
 - Version source: src/lib/site-version.ts
 - Every visible layout/content/style update must update SITE_VERSION before build/commit/deploy.
 - The version label is used to confirm which deployed visual state the user is reviewing.
@@ -49,6 +49,7 @@ Asset Organizer is maintained as a separate project:
 - v0.2.1 meaning: Featured Works Interview Panel.
 - v0.3.0 meaning: Homepage Radical Visual Rebuild.
 - v0.3.1 meaning: Chinese Editorial Layout Refinement.
+- v0.3.2 meaning: Readability and Thumbnail Interaction Fix.
 
 ## Required Completion Workflow
 

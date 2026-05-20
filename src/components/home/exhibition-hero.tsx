@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { HOME_FEATURED_WORKS } from "@/lib/home-featured-works";
 
-const heroTags = ["3D Motion", "Automotive HMI", "AI + CG Workflow", "Visual Direction", "Product Film", "High-end CG"];
+const heroTags = [
+  "3D Motion",
+  "Automotive HMI",
+  "AI + CG Workflow",
+  "Visual Direction",
+  "Product Film",
+  "High-end CG"
+];
 
 export function ExhibitionHero() {
   const lead = HOME_FEATURED_WORKS[0];
@@ -13,8 +20,11 @@ export function ExhibitionHero() {
       </div>
 
       <div className="exhibition-hero__identity">
-        <p>Morgan Kane / Chen Linfeng</p>
-        <p>AI + CG Motion Director / Personal Site</p>
+        <div className="identity-mark">
+          <p className="identity-mark__name">MORGAN KANE</p>
+          <p className="identity-mark__meta">陈林丰 / AI+CG VISUAL DIRECTION</p>
+        </div>
+        <p className="identity-mark__site">Portfolio / Interview Visual Sprint</p>
       </div>
 
       <div className="exhibition-hero__title">
@@ -23,7 +33,9 @@ export function ExhibitionHero() {
       </div>
 
       <div className="exhibition-hero__statement">
-        <p>专注于三维动效、汽车 HMI、产品影像与 AI 辅助创作流程，将视觉研究转化为可展示、可叙事、可执行的作品系统。</p>
+        <p>
+          专注于三维动效、汽车 HMI、产品影像与 AI 辅助创作流程，将视觉研究转化为可展示、可叙事、可执行的作品系统。
+        </p>
         <small>Cinematic CG visuals / Automotive HMI / AI + CG workflow</small>
         <div className="exhibition-hero__actions">
           <Link href="/works">查看作品</Link>
@@ -41,8 +53,8 @@ export function ExhibitionHero() {
           <strong>Cinema 4D / Octane / AI-assisted pipeline</strong>
         </div>
         <div>
-          <span>MODE</span>
-          <strong>轻触或悬停查看视觉信息 / Inspect</strong>
+          <span>FOCUS</span>
+          <strong>悬停查看视觉信息 / Hover to preview</strong>
         </div>
       </div>
 
