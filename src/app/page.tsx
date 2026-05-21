@@ -1,15 +1,17 @@
 import { ExhibitionHero } from "@/components/home/exhibition-hero";
-import { HomeContactStrip } from "@/components/home/home-contact-strip";
-import { ProjectIndexSection } from "@/components/home/project-index-section";
+import { HomeClosingSection } from "@/components/home/home-closing-section";
+import { ProjectDirectorySection } from "@/components/home/project-directory-section";
 import { VisualReelSection } from "@/components/home/visual-reel-section";
+import { WorkflowSection } from "@/components/home/workflow-section";
 
 export default function Home() {
   return (
     <main className="home-radical">
       <ExhibitionHero />
       <VisualReelSection />
-      <ProjectIndexSection />
-      <HomeContactStrip />
+      <ProjectDirectorySection />
+      <WorkflowSection />
+      <HomeClosingSection />
     </main>
   );
 }
