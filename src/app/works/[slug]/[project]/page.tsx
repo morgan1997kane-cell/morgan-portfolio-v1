@@ -43,52 +43,47 @@ export default async function ProjectDetailPage({
             alt: `${entry.title} cover image`
           }
         ];
-  const leadMedia = mediaGallery[0];
-  const supportingMedia = mediaGallery.slice(1);
+  const leadVideo = mediaGallery.find((item) => item.type === "video");
+  const galleryImages = mediaGallery.filter((item) => item.type === "image");
 
   return (
     <main className="pt-16">
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24 lg:py-28">
         <div className="mb-8">
           <Link
-            className="text-xs uppercase tracking-[0.24em] text-steel transition hover:text-mist"
+            className="text-xs uppercase tracking-[0.18em] text-steel transition hover:text-mist"
             href={`/works/${category.slug}`}
           >
             Back To {category.subtitle}
           </Link>
         </div>
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:items-end">
+        <div className="grid gap-10 lg:grid-cols-[0.82fr_1fr] lg:items-end">
           <div>
-            <p className="mb-6 text-xs uppercase tracking-[0.28em] text-steel">{category.title}</p>
+            <p className="mb-5 text-xs uppercase tracking-[0.18em] text-steel">{category.subtitle}</p>
             <h1 className="max-w-4xl text-4xl font-semibold leading-tight text-mist sm:text-5xl md:text-6xl lg:text-7xl">
               {entry.title}
             </h1>
-            {entry.statement ? (
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-mist/90 sm:text-xl md:text-2xl">{entry.statement}</p>
-            ) : null}
-            <p className="mt-8 max-w-2xl text-base leading-8 text-steel">
-              {entry.summary ?? entry.description}
-            </p>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-steel">{entry.description}</p>
           </div>
-          <div className="space-y-3">
+          <div className="grid gap-3">
             <div className="rounded-lg border hairline px-5 py-5">
-              <p className="mb-2 text-xs uppercase tracking-[0.22em] text-steel">我的职责</p>
+              <p className="mb-2 text-xs uppercase tracking-[0.16em] text-steel">ROLE</p>
               <p className="text-base leading-7 text-mist">{entry.role ?? "Visual Direction / 3D Motion"}</p>
             </div>
             {entry.responsibilities?.length ? (
               <div className="rounded-lg border hairline px-5 py-5">
-                <p className="mb-3 text-xs uppercase tracking-[0.22em] text-steel">负责内容</p>
-                <div className="space-y-2">
+                <p className="mb-3 text-xs uppercase tracking-[0.16em] text-steel">FOCUS</p>
+                <div className="flex flex-wrap gap-2">
                   {entry.responsibilities.map((item) => (
-                    <p className="text-sm leading-7 text-steel" key={item}>
+                    <span className="rounded-full bg-mist/7 px-3 py-1 text-xs text-steel" key={item}>
                       {item}
-                    </p>
+                    </span>
                   ))}
                 </div>
               </div>
             ) : null}
             <div className="rounded-lg border hairline px-5 py-5">
-              <p className="mb-3 text-xs uppercase tracking-[0.22em] text-steel">标签</p>
+              <p className="mb-3 text-xs uppercase tracking-[0.16em] text-steel">TAGS</p>
               <div className="flex flex-wrap gap-2">
                 {entry.tags.map((tag) => (
                   <span className="rounded-full bg-mist/7 px-3 py-1 text-xs text-steel" key={tag}>
@@ -102,56 +97,41 @@ export default async function ProjectDetailPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8 md:pb-24 lg:pb-28">
-        {leadMedia?.type === "video" ? (
-          <div className="media-frame aspect-[21/9] w-full overflow-hidden rounded-lg border hairline shadow-media">
+        <ImageLightbox
+          alt={`${entry.title} main visual`}
+          imageClassName="object-contain bg-black"
+          ratio="aspect-[21/9]"
+          src={entry.coverImage}
+        />
+        {leadVideo ? (
+          <div className="media-frame mt-6 aspect-[21/9] w-full overflow-hidden rounded-lg border hairline shadow-media">
             <video
               className="h-full w-full object-cover"
               controls
               playsInline
               poster={entry.coverImage}
               preload="metadata"
-              src={leadMedia.src}
+              src={leadVideo.src}
             />
           </div>
-        ) : (
-          <ImageLightbox
-            alt={`${entry.title} hero`}
-            imageClassName="object-contain bg-black"
-            ratio="aspect-[21/9]"
-            src={leadMedia?.src ?? entry.coverImage}
-          />
-        )}
+        ) : null}
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24 lg:py-28">
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.28em] text-steel">项目媒体</p>
+            <p className="mb-4 text-xs uppercase tracking-[0.18em] text-steel">PROJECT MEDIA</p>
             <h2 className="max-w-3xl text-3xl font-semibold leading-tight text-mist md:text-5xl lg:text-6xl">
-              主视频与精选画面。
+              Main Visual / Stills
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-steel">
-            集中呈现项目主视频、封面视觉与补充画面，用于快速判断项目的视觉方向、完成度和表达方式。
-          </p>
+          <p className="max-w-md text-sm leading-7 text-steel">Video / cover / selected frames.</p>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
-          {supportingMedia.map((item, index) => (
+          {galleryImages.map((item, index) => (
             <div className="space-y-4" key={`${item.src}-${index}`}>
-              {item.type === "video" ? (
-                <div className="media-frame aspect-[16/10] w-full overflow-hidden rounded-lg border hairline shadow-media">
-                  <video
-                    className="h-full w-full object-cover"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    src={item.src}
-                  />
-                </div>
-              ) : (
-                <ImageLightbox alt={item.alt} ratio="aspect-[16/10]" src={item.src} />
-              )}
+              <ImageLightbox alt={item.alt} ratio="aspect-[16/10]" src={item.src} />
               <p className="text-sm leading-7 text-steel">{item.alt}</p>
             </div>
           ))}
@@ -161,14 +141,12 @@ export default async function ProjectDetailPage({
       <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28 lg:pb-32">
         <div className="grid gap-8 border-t hairline pt-10 md:grid-cols-[0.8fr_1fr]">
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.24em] text-steel">项目概览</p>
+            <p className="mb-4 text-xs uppercase tracking-[0.18em] text-steel">PROJECT NOTE</p>
             <h2 className="text-2xl font-semibold leading-tight text-mist md:text-4xl lg:text-5xl">
-              以最终画面、角色职责和关键媒体为核心。
+              Final visuals first.
             </h2>
           </div>
-          <p className="text-base leading-8 text-steel">
-            当前页面优先服务于浏览、评估和合作沟通。后续可继续补充过程帧、制作说明或更完整的项目背景。
-          </p>
+          <p className="text-base leading-8 text-steel">Role / tools / media are kept short for interview review.</p>
         </div>
       </section>
 

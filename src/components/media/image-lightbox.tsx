@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 type ImageLightboxProps = {
   src: string;
@@ -18,6 +19,11 @@ export function ImageLightbox({
   imageClassName = "object-cover"
 }: ImageLightboxProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) {
@@ -50,7 +56,8 @@ export function ImageLightbox({
         <img className={`h-full w-full ${imageClassName}`} src={src} alt={alt} />
       </button>
 
-      {isOpen ? (
+      {isOpen && isMounted
+        ? createPortal(
         <div
           aria-label="Image preview"
           aria-modal="true"
@@ -73,8 +80,10 @@ export function ImageLightbox({
             src={src}
           />
           <p className="image-lightbox__caption">{alt}</p>
-        </div>
-      ) : null}
+        </div>,
+          document.body
+        )
+        : null}
     </>
   );
 }

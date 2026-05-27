@@ -87,6 +87,23 @@ a {
   border-radius: inherit;
 }
 
+.media-frame > img {
+  opacity: 0.92;
+  filter: brightness(0.92) contrast(1);
+  transform: scale(1);
+  transition:
+    opacity 210ms ease-out,
+    filter 210ms ease-out,
+    transform 210ms ease-out;
+}
+
+.media-frame:hover > img,
+.group:hover .media-frame > img {
+  opacity: 1;
+  filter: brightness(1) contrast(1.03);
+  transform: scale(1.008);
+}
+
 .media-frame--button {
   display: block;
   padding: 0;
@@ -103,6 +120,11 @@ a {
   border-color: rgba(244, 244, 240, 0.34);
   filter: brightness(1.04);
   transform: translateY(-1px);
+}
+
+.media-frame--button:focus-visible {
+  outline: 1px solid rgba(244, 244, 240, 0.72);
+  outline-offset: 3px;
 }
 
 .image-lightbox {
