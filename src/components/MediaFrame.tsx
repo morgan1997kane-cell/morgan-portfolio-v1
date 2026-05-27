@@ -17,7 +17,7 @@ export function MediaFrame({
   className = ""
 }: MediaFrameProps) {
   return (
-    <div className={`media-sheen ${ratio} w-full overflow-hidden rounded-lg border hairline shadow-media ${className}`}>
+    <div className={`media-frame ${ratio} w-full overflow-hidden rounded-lg border hairline shadow-media ${className}`}>
       {mediaType === "video" ? (
         <video
           className="h-full w-full object-cover"

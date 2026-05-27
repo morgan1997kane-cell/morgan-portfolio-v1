@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/CTA";
-import { MediaFrame } from "@/components/MediaFrame";
+import { ImageLightbox } from "@/components/media/image-lightbox";
 import { getLiveProjectParams, getProject } from "@/data/site";
 
 export function generateStaticParams() {
@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({
 
       <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8 md:pb-24 lg:pb-28">
         {leadMedia?.type === "video" ? (
-          <div className="media-sheen aspect-[21/9] w-full overflow-hidden rounded-lg border hairline shadow-media">
+          <div className="media-frame aspect-[21/9] w-full overflow-hidden rounded-lg border hairline shadow-media">
             <video
               className="h-full w-full object-cover"
               controls
@@ -114,7 +114,12 @@ export default async function ProjectDetailPage({
             />
           </div>
         ) : (
-          <MediaFrame alt={`${entry.title} hero`} ratio="aspect-[21/9]" src={entry.coverImage} />
+          <ImageLightbox
+            alt={`${entry.title} hero`}
+            imageClassName="object-contain bg-black"
+            ratio="aspect-[21/9]"
+            src={leadMedia?.src ?? entry.coverImage}
+          />
         )}
       </section>
 
@@ -135,7 +140,7 @@ export default async function ProjectDetailPage({
           {supportingMedia.map((item, index) => (
             <div className="space-y-4" key={`${item.src}-${index}`}>
               {item.type === "video" ? (
-                <div className="media-sheen aspect-[16/10] w-full overflow-hidden rounded-lg border hairline shadow-media">
+                <div className="media-frame aspect-[16/10] w-full overflow-hidden rounded-lg border hairline shadow-media">
                   <video
                     className="h-full w-full object-cover"
                     controls
@@ -145,7 +150,7 @@ export default async function ProjectDetailPage({
                   />
                 </div>
               ) : (
-                <MediaFrame alt={item.alt} ratio="aspect-[16/10]" src={item.src} />
+                <ImageLightbox alt={item.alt} ratio="aspect-[16/10]" src={item.src} />
               )}
               <p className="text-sm leading-7 text-steel">{item.alt}</p>
             </div>
